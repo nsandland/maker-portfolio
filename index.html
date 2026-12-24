@@ -9,17 +9,17 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nathan Sandland — Maker Portfolio">
   <meta property="og:description" content="Engineering doesn't stop when I leave the office. Personal passion projects in robotics, mechatronics, home renovation, and fine woodworking.">
-  <meta property="og:image" content="images/home-renovation-hero.webp">
+  <meta property="og:image" content="images/thumb/home-renovation-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nathan Sandland — Maker Portfolio">
   <meta name="twitter:description" content="Engineering doesn't stop when I leave the office.">
-  <meta name="twitter:image" content="images/home-renovation-hero.webp">
+  <meta name="twitter:image" content="images/thumb/home-renovation-hero.webp">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true">
@@ -58,11 +58,10 @@
     <article class="project" id="home-design-renovation" data-gallery="renovation">
       <figure class="media-frame media-wide">
         <img
-          src="images/home-renovation-hero.webp"
-          srcset="images/home-renovation-hero-800.webp 800w, images/home-renovation-hero.webp 1920w"
-          sizes="(max-width: 960px) calc(100vw - 48px), 960px"
-          width="1920"
-          height="1280"
+          src="images/thumb/home-renovation-hero.webp"
+          data-full="images/home-renovation-hero.webp"
+          width="1280"
+          height="800"
           alt="Renovated 1970s home interior with open floorplan and natural light"
           fetchpriority="high"
           decoding="async"
@@ -82,81 +81,69 @@
 
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-before-1.webp"
-            srcset="images/home-renovation-before-1-800.webp 800w, images/home-renovation-before-1.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="800"
+            src="images/thumb/home-renovation-before-1.webp"
+            data-full="images/home-renovation-before-1.webp"
+            width="720"
+            height="720"
             alt="Home renovation before — view 1"
             data-caption="Before — View 1"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-after-1.webp"
-            srcset="images/home-renovation-after-1-800.webp 800w, images/home-renovation-after-1.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="785"
+            src="images/thumb/home-renovation-after-1.webp"
+            data-full="images/home-renovation-after-1.webp"
+            width="720"
+            height="720"
             alt="Home renovation after — view 1"
             data-caption="After — View 1"
-            loading="lazy"
             decoding="async"
           >
         </figure>
 
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-before-2.webp"
-            srcset="images/home-renovation-before-2-800.webp 800w, images/home-renovation-before-2.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="800"
+            src="images/thumb/home-renovation-before-2.webp"
+            data-full="images/home-renovation-before-2.webp"
+            width="720"
+            height="720"
             alt="Home renovation before — view 2"
             data-caption="Before — View 2"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-after-2.webp"
-            srcset="images/home-renovation-after-2-800.webp 800w, images/home-renovation-after-2.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="800"
+            src="images/thumb/home-renovation-after-2.webp"
+            data-full="images/home-renovation-after-2.webp"
+            width="720"
+            height="720"
             alt="Home renovation after — view 2"
             data-caption="After — View 2"
-            loading="lazy"
             decoding="async"
           >
         </figure>
 
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-before-3.webp"
-            srcset="images/home-renovation-before-3-800.webp 800w, images/home-renovation-before-3.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="800"
+            src="images/thumb/home-renovation-before-3.webp"
+            data-full="images/home-renovation-before-3.webp"
+            width="720"
+            height="720"
             alt="Home renovation before — view 3"
             data-caption="Before — View 3"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/home-renovation-after-3.webp"
-            srcset="images/home-renovation-after-3-800.webp 800w, images/home-renovation-after-3.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="800"
+            src="images/thumb/home-renovation-after-3.webp"
+            data-full="images/home-renovation-after-3.webp"
+            width="720"
+            height="720"
             alt="Home renovation after — view 3"
             data-caption="After — View 3"
-            loading="lazy"
             decoding="async"
           >
         </figure>
@@ -167,13 +154,11 @@
     <article class="project" id="robotic-quadruped" data-gallery="quadruped">
       <figure class="media-frame media-wide">
         <img
-          src="images/robotic-quadruped.webp"
-          srcset="images/robotic-quadruped-800.webp 800w, images/robotic-quadruped.webp 1920w"
-          sizes="(max-width: 960px) calc(100vw - 48px), 960px"
-          width="1920"
-          height="1446"
+          src="images/thumb/robotic-quadruped.webp"
+          data-full="images/robotic-quadruped.webp"
+          width="1280"
+          height="800"
           alt="3D-printed robotic quadruped powered by an NVIDIA Jetson"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -190,11 +175,11 @@
     <article class="project project-split" id="self-balancing-skateboard" data-gallery="skateboard">
       <figure class="media-frame media-portrait-tall">
         <img
-          src="images/self-balancing-skateboard.webp"
+          src="images/thumb/self-balancing-skateboard.webp"
+          data-full="images/self-balancing-skateboard.webp"
           width="545"
           height="932"
           alt="Self-balancing skateboard built from Razor scooter parts and an Arduino"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -211,13 +196,11 @@
     <article class="project" id="murphy-bed" data-gallery="murphy-bed">
       <figure class="media-frame media-wide">
         <img
-          src="images/murphy-bed.webp"
-          srcset="images/murphy-bed-800.webp 800w, images/murphy-bed.webp 1920w"
-          sizes="(max-width: 960px) calc(100vw - 48px), 960px"
-          width="1920"
-          height="1440"
+          src="images/thumb/murphy-bed.webp"
+          data-full="images/murphy-bed.webp"
+          width="1280"
+          height="800"
           alt="Custom Murphy bed with integrated cabinets, power, and lighting"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -235,45 +218,41 @@
       <div class="square-grid">
         <figure class="media-frame media-square">
           <img
-            src="images/robotics-mentorship-1.webp"
+            src="images/thumb/robotics-mentorship-1.webp"
+            data-full="images/robotics-mentorship-1.webp"
             width="420"
-            height="424"
+            height="420"
             alt="Robotics mentorship — competition robot photo 1"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/robotics-mentorship-3.webp"
-            width="978"
-            height="870"
+            src="images/thumb/robotics-mentorship-3.webp"
+            data-full="images/robotics-mentorship-3.webp"
+            width="720"
+            height="720"
             alt="Robotics mentorship — competition robot photo 2"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/robotics-mentorship-2.webp"
-            srcset="images/robotics-mentorship-2-800.webp 800w, images/robotics-mentorship-2.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="900"
+            src="images/thumb/robotics-mentorship-2.webp"
+            data-full="images/robotics-mentorship-2.webp"
+            width="720"
+            height="720"
             alt="Robotics mentorship — competition pit and team photo 3"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/robotics-mentorship-4.webp"
-            srcset="images/robotics-mentorship-4-800.webp 800w, images/robotics-mentorship-4.webp 1078w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1078"
-            height="990"
+            src="images/thumb/robotics-mentorship-4.webp"
+            data-full="images/robotics-mentorship-4.webp"
+            width="720"
+            height="720"
             alt="Robotics mentorship — competition photo 4"
-            loading="lazy"
             decoding="async"
           >
         </figure>
@@ -291,13 +270,11 @@
     <article class="project" id="flagstone-patio" data-gallery="patio">
       <figure class="media-frame media-wide">
         <img
-          src="images/flagstone-patio.webp"
-          srcset="images/flagstone-patio-800.webp 800w, images/flagstone-patio.webp 1920w"
-          sizes="(max-width: 960px) calc(100vw - 48px), 960px"
-          width="1920"
-          height="1440"
+          src="images/thumb/flagstone-patio.webp"
+          data-full="images/flagstone-patio.webp"
+          width="1280"
+          height="800"
           alt="Custom flagstone patio set over a poured 6-inch concrete foundation"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -314,13 +291,11 @@
     <article class="project project-split" id="walnut-front-door" data-gallery="walnut-door">
       <figure class="media-frame media-portrait">
         <img
-          src="images/walnut-front-door.webp"
-          srcset="images/walnut-front-door-800.webp 800w, images/walnut-front-door.webp 1050w"
-          sizes="(max-width: 768px) calc(100vw - 48px), 470px"
-          width="1050"
-          height="1400"
+          src="images/thumb/walnut-front-door.webp"
+          data-full="images/walnut-front-door.webp"
+          width="720"
+          height="960"
           alt="Hand-built solid walnut front entryway door"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -344,13 +319,11 @@
 
       <figure class="media-frame media-portrait">
         <img
-          src="images/guest-bathroom.webp"
-          srcset="images/guest-bathroom-800.webp 800w, images/guest-bathroom.webp 1050w"
-          sizes="(max-width: 768px) calc(100vw - 48px), 470px"
-          width="1050"
-          height="1400"
+          src="images/thumb/guest-bathroom.webp"
+          data-full="images/guest-bathroom.webp"
+          width="720"
+          height="960"
           alt="Contemporary guest bathroom with floating walnut shelves, travertine accent wall, and curbless shower"
-          loading="lazy"
           decoding="async"
         >
       </figure>
@@ -361,27 +334,23 @@
       <div class="square-grid">
         <figure class="media-frame media-square">
           <img
-            src="images/cake-briefcase.webp"
-            srcset="images/cake-briefcase-800.webp 800w, images/cake-briefcase.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="900"
+            src="images/thumb/cake-briefcase.webp"
+            data-full="images/cake-briefcase.webp"
+            width="720"
+            height="720"
             alt="Newt Scamander's briefcase birthday cake from Fantastic Beasts"
             data-caption="Newt Scamander's briefcase (Fantastic Beasts)"
-            loading="lazy"
             decoding="async"
           >
         </figure>
         <figure class="media-frame media-square">
           <img
-            src="images/cake-mustafar.webp"
-            srcset="images/cake-mustafar-800.webp 800w, images/cake-mustafar.webp 1200w"
-            sizes="(max-width: 768px) calc(50vw - 29px), 475px"
-            width="1200"
-            height="900"
+            src="images/thumb/cake-mustafar.webp"
+            data-full="images/cake-mustafar.webp"
+            width="720"
+            height="720"
             alt="Duel on Mustafar birthday cake"
             data-caption="Duel on Mustafar"
-            loading="lazy"
             decoding="async"
           >
         </figure>
@@ -409,6 +378,6 @@
     <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
   </dialog>
 
-  <script src="lightbox.js" defer></script>
+  <script src="lightbox.js?v=2" defer></script>
 </body>
 </html>

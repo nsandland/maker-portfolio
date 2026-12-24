@@ -12,7 +12,7 @@
   function render() {
     const img = activeGroup[activeIndex];
     if (!img) return;
-    lightboxImg.src = img.getAttribute("src");
+    lightboxImg.src = img.dataset.full || img.getAttribute("src");
     lightboxImg.alt = img.alt || "";
     const projectTitle = img.closest(".project")?.querySelector(".project-title")?.textContent?.trim();
     const caption = img.dataset.caption;
