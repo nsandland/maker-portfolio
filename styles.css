@@ -3,13 +3,34 @@
   --surface: #111113;
   --text-primary: #ffffff;
   --text-secondary: #777777;
-  --text-muted: rgba(255, 255, 255, 0.56);
-  --hairline: rgba(255, 255, 255, 0.16);
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --grid-line: rgba(255, 255, 255, 0.09);
+  --bar-line: rgba(255, 255, 255, 0.25);
   --radius-lg: 20px;
   --radius-sm: 10px;
   --max-width: 960px;
+  --frame-max-width: 1440px;
+  --frame-pad: 120px;
   --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --frame-pad: 80px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --frame-pad: 48px;
+  }
+}
+
+@media (max-width: 809px) {
+  :root {
+    --frame-pad: 24px;
+  }
 }
 
 *,
@@ -29,6 +50,7 @@ html {
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--text-primary);
@@ -36,59 +58,97 @@ body {
   line-height: 1.5;
 }
 
-/* Subtle fixed frosted top bar matching original */
+/* Fixed 9-line vertical background grid matching original */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--frame-pad);
+}
+
+.bg-grid-inner {
+  width: 100%;
+  max-width: var(--frame-max-width);
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bg-grid-inner span {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background-color: var(--grid-line);
+}
+
+/* Subtle fixed frosted top bar with aligned hairline & scroll progress */
 .top-bar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 72px;
+  height: 77px;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-end;
-  padding: 0 24px;
+  justify-content: center;
+  padding: 0 var(--frame-pad);
   pointer-events: none;
 }
 
 .top-bar-line {
+  position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--frame-max-width);
   height: 1px;
-  margin: 0 auto;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.15) 100%);
+  background-color: var(--bar-line);
+  overflow: hidden;
+}
+
+.top-bar-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0.25) 100%);
+  will-change: transform;
 }
 
 /* Main container */
 .container {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: calc(var(--max-width) + 48px);
+  max-width: calc(var(--max-width) + 2 * var(--frame-pad));
   margin: 0 auto;
-  padding: 96px 24px 0;
+  padding: 92px var(--frame-pad) 0;
 }
 
 /* Hero */
 .hero {
-  min-height: 460px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 44px;
-  padding: 40px 0 88px;
+  padding: 25px 0 185px;
+  gap: 110px;
 }
 
 .hero-title {
   display: flex;
   flex-direction: column;
-  gap: 4px;
   font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 44px);
+  font-size: 40px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1em;
   letter-spacing: -0.04em;
   font-feature-settings: "cv01" on, "cv05" on, "cv09" on, "cv11" on, "ss03" on;
 }
@@ -102,46 +162,59 @@ body {
 }
 
 .hero-intro {
-  max-width: 680px;
+  max-width: 558px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 .hero-subtitle {
   font-family: var(--font-body);
-  font-size: clamp(20px, 2.8vw, 28px);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5em;
+  letter-spacing: -0.4px;
   color: var(--text-primary);
+}
+
+@media (min-width: 1440px) {
+  .hero-subtitle {
+    font-size: 32px;
+    line-height: 1.75em;
+    letter-spacing: -0.3px;
+  }
+
+  .hero-intro {
+    max-width: 680px;
+    gap: 36px;
+  }
 }
 
 .hero-body {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.75;
-  letter-spacing: -0.015em;
+  line-height: 1.75em;
+  letter-spacing: -0.4px;
   color: var(--text-muted);
 }
 
 .hero-body strong {
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* Project Sections */
 .project {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-bottom: 96px;
+  gap: 30px;
+  padding-bottom: 240px;
 }
 
 .project-text {
-  max-width: 380px;
-  padding-top: 8px;
+  width: 330px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -151,18 +224,57 @@ body {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.3em;
   letter-spacing: -0.01em;
+  font-feature-settings: "cv01" on, "cv05" on, "cv09" on, "cv11" on, "ss03" on;
   color: var(--text-primary);
 }
 
 .project-desc {
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 400;
-  line-height: 1.45;
+  font-weight: 500;
+  line-height: 1.3em;
   letter-spacing: -0.01em;
+  font-feature-settings: "cv01" on, "cv05" on, "cv09" on, "cv11" on, "ss03" on;
   color: var(--text-secondary);
+}
+
+/* Generous gap before Before/After gallery matching original */
+#home-design-renovation {
+  padding-bottom: 200px;
+}
+
+.before-after-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 230px;
+}
+
+.ba-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2em;
+  color: var(--text-primary);
+  padding-bottom: 4px;
+}
+
+/* Square Photo Grids (Robotics Mentorship, Cake Decorating) */
+.square-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#robotics-mentorship,
+#cake-decorating {
+  gap: 60px;
+}
+
+#cake-decorating {
+  padding-bottom: 240px;
 }
 
 /* 2-Column Split Projects (Skateboard, Walnut Door, Guest Bathroom) */
@@ -174,7 +286,16 @@ body {
 }
 
 .project-split .project-text {
-  padding-top: 4px;
+  padding-top: 132px;
+}
+
+#self-balancing-skateboard {
+  padding-bottom: 180px;
+}
+
+#walnut-front-door,
+#guest-bathroom {
+  padding-bottom: 320px;
 }
 
 /* Media Frames */
@@ -219,38 +340,26 @@ body {
 }
 
 .media-frame:hover img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
-/* Before / After Grid */
-.before-after-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding-top: 28px;
-}
-
-.ba-label {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-primary);
-  padding-bottom: 4px;
-}
-
-/* Square Photo Grids (Robotics Mentorship, Cake Decorating) */
-.square-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-/* Footer */
+/* Footer spacer fading out the fixed vertical grid lines like original */
 .site-footer {
-  padding: 40px 24px 96px;
-  text-align: center;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
+  position: relative;
+  z-index: 2;
+  height: 260px;
+  background: var(--bg);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+  pointer-events: none;
 }
 
 /* Native Lightbox Dialog */
@@ -358,27 +467,54 @@ body {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
+  .hero-subtitle {
+    font-size: 20px;
+    letter-spacing: -0.2px;
+  }
+
+  .hero-intro {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 809px) {
   .top-bar {
-    height: 56px;
+    height: 60px;
   }
 
   .container {
-    padding: 76px 20px 0;
+    padding: 80px var(--frame-pad) 0;
   }
 
   .hero {
-    min-height: auto;
-    padding: 36px 0 64px;
-    gap: 32px;
+    padding: 24px 0 110px;
+    gap: 56px;
   }
 
-  .project {
-    padding-bottom: 68px;
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .project,
+  #home-design-renovation,
+  #self-balancing-skateboard,
+  #walnut-front-door,
+  #guest-bathroom,
+  #cake-decorating {
+    padding-bottom: 120px;
+  }
+
+  .before-after-grid {
+    padding-top: 80px;
   }
 
   .project-split {
     grid-template-columns: 1fr;
+  }
+
+  .project-split .project-text {
+    padding-top: 0;
   }
 
   /* Keep photo above text on mobile for reversed splits */
@@ -387,13 +523,10 @@ body {
   }
 
   .project-text {
-    max-width: 100%;
+    width: 100%;
   }
 
-  .media-wide {
-    border-radius: 14px;
-  }
-
+  .media-wide,
   .media-portrait,
   .media-portrait-tall {
     border-radius: 14px;

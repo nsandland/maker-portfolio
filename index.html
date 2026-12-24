@@ -22,8 +22,17 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid-inner">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
   <header class="top-bar" aria-hidden="true">
-    <div class="top-bar-line"></div>
+    <div class="top-bar-line">
+      <div class="top-bar-progress" id="scroll-progress"></div>
+    </div>
   </header>
 
   <main class="container">
@@ -387,9 +396,7 @@
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; Nathan Sandland</p>
-  </footer>
+  <footer class="site-footer" aria-hidden="true"></footer>
 
   <!-- Lightweight native lightbox dialog -->
   <dialog id="lightbox" class="lightbox" aria-label="Full-size photo viewer">
